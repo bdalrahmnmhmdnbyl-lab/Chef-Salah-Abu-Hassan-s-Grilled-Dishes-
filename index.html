@@ -10,12 +10,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary: #8e0f18;
-      --primary-dark: #63080f;
-      --amber: #f3ab3b;
+      --primary: #8b1215;
+      --primary-dark: #630a0c;
+      --gold: #dfa834;
       --cream: #f7efe6;
       --card: #ffffff;
-      --border: #d9c4be;
+      --border: #cbb4ae;
       --text: #1b1414;
     }
 
@@ -29,21 +29,21 @@
       font-size: 16px;
     }
 
-    .app-wrap { max-width: 1180px; margin: 0 auto; }
+    .app-wrap { max-width: 1220px; margin: 0 auto; }
 
     .top-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .top-tab {
       background: #fff;
       color: var(--primary);
-      border: 2px solid #e7d8d2;
+      border: 2px solid #e3d1cb;
       border-radius: 14px;
-      padding: 12px 10px;
+      padding: 11px 10px;
       font-size: 18px;
       font-weight: 900;
       cursor: pointer;
@@ -55,116 +55,102 @@
       border-color: var(--primary);
     }
 
-    .brand-title {
+    .sheet-header {
       text-align: center;
-      color: var(--primary);
-      font-size: 22px;
-      font-weight: 900;
-      margin: 6px 0 2px;
+      margin-bottom: 14px;
+    }
+
+    .sheet-logo {
+      max-width: 240px;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      margin-bottom: 6px;
     }
 
     .page-title {
-      text-align: center;
-      color: #151515;
+      margin: 0 0 10px;
       font-size: 36px;
       font-weight: 900;
-      margin: 0 0 14px;
+      color: #141414;
+      line-height: 1.2;
     }
 
-    .date-box-wrap {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 18px;
-    }
-
-    .date-pill {
-      background: var(--amber);
-      color: #181818;
-      border-radius: 16px;
-      padding: 10px 22px;
+    .date-banner {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    }
-
-    .date-pill input[type="date"] {
-      border: none;
-      background: transparent;
+      gap: 8px;
+      background: var(--gold);
+      color: #171717;
+      padding: 7px 22px;
+      border-radius: 6px;
       font-size: 20px;
       font-weight: 900;
-      color: #181818;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+
+    .date-banner input[type="date"] {
+      border: none;
+      background: transparent;
+      font-size: 19px;
+      font-weight: 900;
+      color: #171717;
       cursor: pointer;
     }
 
     .form-card {
       background: var(--card);
       border-top: 6px solid var(--primary);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 6px 22px rgba(123, 17, 19, 0.08);
-      margin-bottom: 18px;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 6px 20px rgba(123, 17, 19, 0.08);
+      margin-bottom: 16px;
     }
 
     .form-header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
-      margin-bottom: 14px;
       flex-wrap: wrap;
+      margin-bottom: 12px;
     }
 
-    .form-hint {
-      font-size: 14px;
-      font-weight: 800;
-      color: #5b4b4b;
-    }
+    .form-hint { font-size: 14px; font-weight: 800; color: #5d4b4b; }
 
-    .form-nav-arrows {
-      display: inline-flex;
-      gap: 6px;
-    }
-
+    .form-nav-arrows { display: inline-flex; gap: 6px; }
     .nav-arrow-btn {
       background: var(--cream);
       color: var(--primary-dark);
       border: 1.5px solid var(--primary);
-      border-radius: 9px;
-      padding: 5px 12px;
+      border-radius: 8px;
+      padding: 4px 12px;
       font-size: 14px;
       font-weight: 900;
       cursor: pointer;
     }
 
-    .nav-arrow-btn:hover {
-      background: var(--primary);
-      color: #fff;
-    }
-
     .form-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 14px 18px;
+      gap: 12px 16px;
     }
 
     .field label {
       display: block;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
-      margin-bottom: 6px;
-      color: #1b1414;
+      margin-bottom: 5px;
     }
 
     .field input {
       width: 100%;
-      padding: 11px 14px;
-      border: 1.8px solid #d7ccc8;
-      border-radius: 12px;
-      font-size: 17px;
+      padding: 10px 12px;
+      border: 1.8px solid #d5c5c0;
+      border-radius: 11px;
+      font-size: 16px;
       font-weight: 700;
       color: #111;
-      background: #fff;
     }
 
     .field input:focus {
@@ -176,18 +162,17 @@
     .form-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-top: 16px;
-      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
     }
 
     .btn-primary {
       background: var(--primary);
       color: #fff;
       border: none;
-      border-radius: 14px;
-      padding: 13px 18px;
-      font-size: 19px;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 18px;
       font-weight: 900;
       cursor: pointer;
     }
@@ -196,9 +181,9 @@
       background: #fff;
       color: var(--primary);
       border: 2px solid var(--primary);
-      border-radius: 14px;
-      padding: 12px 16px;
-      font-size: 17px;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 16px;
       font-weight: 900;
       cursor: pointer;
     }
@@ -207,95 +192,126 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     .toolbar-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       width: 100%;
     }
 
     .filter-select {
       background: #fff;
       color: var(--primary);
-      border: 2px solid #d9c4be;
-      border-radius: 14px;
-      padding: 11px 22px;
-      font-size: 18px;
+      border: 2px solid #d5c5c0;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 17px;
       font-weight: 900;
-      cursor: pointer;
-      min-width: 220px;
+      min-width: 210px;
       text-align: center;
     }
 
     .stats-bar {
       text-align: center;
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 900;
-      color: #161616;
-      margin: 12px 0 16px;
+      margin: 10px 0 12px;
     }
 
     .table-wrap {
       overflow-x: auto;
       background: #fff;
-      border-radius: 14px;
+      border-radius: 10px;
       box-shadow: 0 4px 16px rgba(0,0,0,0.06);
     }
 
-    table { width: 100%; border-collapse: collapse; min-width: 920px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      min-width: 960px;
+    }
+
+    /* نسب أعمدة الشوايات حسب طلبك */
+    #grillsTable col.c-num { width: 44px; }
+    #grillsTable col.c-order { width: 54px; }
+    #grillsTable col.c-name { width: 17%; }
+    #grillsTable col.c-address { width: 20%; }
+    #grillsTable col.c-qty { width: 8%; }
+    #grillsTable col.c-trays { width: 7.5%; }
+    #grillsTable col.c-chef { width: 18.5%; }
+    #grillsTable col.c-car { width: 10.5%; }
+    #grillsTable col.c-move { width: 8%; }
+    #grillsTable col.c-eat { width: 8.5%; }
+    #grillsTable col.c-del { width: 52px; }
+
+    /* نسب أعمدة الدليفري */
+    #deliveryTable col.c-num { width: 48px; }
+    #deliveryTable col.c-order { width: 58px; }
+    #deliveryTable col.c-name { width: 22%; }
+    #deliveryTable col.c-address { width: 27%; }
+    #deliveryTable col.c-driver { width: 19%; }
+    #deliveryTable col.c-move { width: 16%; }
+    #deliveryTable col.c-deliver { width: 16%; }
+    #deliveryTable col.c-del { width: 56px; }
 
     th {
       background: var(--primary);
       color: #fff;
-      padding: 13px 8px;
-      font-size: 17px;
+      padding: 10px 6px;
+      font-size: 15px;
       font-weight: 900;
       border: 1px solid var(--primary-dark);
-      white-space: nowrap;
+      line-height: 1.25;
+      word-break: break-word;
     }
 
     td {
       border: 1px solid var(--border);
-      padding: 8px 6px;
+      padding: 7px 5px;
       text-align: center;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       color: #111;
+      word-break: break-word;
+      vertical-align: middle;
     }
 
-    .order-box {
-      display: inline-flex;
-      flex-direction: column;
-      gap: 3px;
-      align-items: center;
-    }
+    /* تخصيص أحجام الخط داخل جدول الشوايات */
+    #grillsTable td.td-name { font-size: 17.5px; font-weight: 900; }
+    #grillsTable td.td-address { font-size: 16px; font-weight: 800; }
+    #grillsTable td.td-chef { font-size: 16.5px; font-weight: 800; }
+    #grillsTable td.td-qty { font-size: 13.5px; font-weight: 800; }
+    #grillsTable td.td-trays { font-size: 13px; font-weight: 800; }
+    #grillsTable td.td-move,
+    #grillsTable td.td-eat { font-size: 12.5px; font-weight: 800; }
 
+    .order-box { display: inline-flex; flex-direction: column; gap: 3px; align-items: center; }
     .arrow-btn {
-      width: 34px;
-      height: 24px;
-      border-radius: 6px;
+      width: 32px;
+      height: 22px;
+      border-radius: 5px;
       border: 1.5px solid var(--primary);
       background: var(--cream);
       color: var(--primary-dark);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 900;
       cursor: pointer;
       line-height: 1;
     }
-
     .arrow-btn:disabled { opacity: 0.3; cursor: not-allowed; }
 
     .del-btn {
       background: #fbe9e7;
       color: #b71c1c;
       border: 1.5px solid #e57373;
-      border-radius: 8px;
-      padding: 5px 10px;
+      border-radius: 7px;
+      padding: 4px 8px;
       font-weight: 900;
       cursor: pointer;
     }
@@ -306,18 +322,12 @@
     .home-card {
       background: #fff;
       border-top: 6px solid var(--primary);
-      border-radius: 18px;
+      border-radius: 16px;
       padding: 24px;
       text-align: center;
-      box-shadow: 0 6px 22px rgba(123, 17, 19, 0.08);
+      box-shadow: 0 6px 20px rgba(123, 17, 19, 0.08);
     }
-
-    .home-card img {
-      max-width: 340px;
-      width: 100%;
-      border-radius: 14px;
-      margin-bottom: 16px;
-    }
+    .home-card img { max-width: 340px; width: 100%; border-radius: 14px; margin-bottom: 16px; }
 
     .toast {
       position: fixed;
@@ -336,12 +346,20 @@
     }
     .toast.show { opacity: 1; }
 
-    @page { size: A4 landscape; margin: 8mm; }
+    @page { size: A4 landscape; margin: 7mm; }
     @media print {
       body { background: #fff; padding: 0; }
       .top-tabs, .form-card, .toolbar, .col-order, .col-del, .toast { display: none !important; }
-      .table-wrap { box-shadow: none; }
-      th, .date-pill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .date-banner { background: #fff !important; border: 1.5px solid #171717; box-shadow: none; }
+      .table-wrap { box-shadow: none; border-radius: 0; }
+      table { min-width: 100%; }
+      th { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 13px; padding: 7px 4px; }
+      td { font-size: 12.5px; padding: 6px 4px; }
+      #grillsTable td.td-name { font-size: 14.5px; }
+      #grillsTable td.td-address { font-size: 13.5px; }
+      #grillsTable td.td-chef { font-size: 14px; }
+      #grillsTable td.td-qty, #grillsTable td.td-trays { font-size: 11.5px; }
+      #grillsTable td.td-move, #grillsTable td.td-eat { font-size: 11px; }
     }
   </style>
 </head>
@@ -364,11 +382,10 @@
     </div>
 
     <div id="grills" class="section active">
-      <div class="brand-title">مشويات صلاح أبو حسن</div>
-      <h1 class="page-title">مخطط توزيع الشوايات</h1>
-
-      <div class="date-box-wrap">
-        <div class="date-pill">
+      <div class="sheet-header">
+        <img src="logo.jpg" alt="مشويات صلاح أبو حسن" class="sheet-logo" />
+        <h1 class="page-title">مخطط توزيع الشوايات</h1>
+        <div class="date-banner">
           <input type="date" id="sheetDate" value="2026-12-30" onchange="saveDate()" />
         </div>
       </div>
@@ -411,15 +428,28 @@
       <div class="stats-bar" id="grillsStats">العملاء: 0 | الكيلو: 0 | السرافيس: 0</div>
 
       <div class="table-wrap">
-        <table>
+        <table id="grillsTable">
+          <colgroup>
+            <col class="c-num" />
+            <col class="c-order col-order" />
+            <col class="c-name" />
+            <col class="c-address" />
+            <col class="c-qty" />
+            <col class="c-trays" />
+            <col class="c-chef" />
+            <col class="c-car" />
+            <col class="c-move" />
+            <col class="c-eat" />
+            <col class="c-del col-del" />
+          </colgroup>
           <thead>
             <tr>
               <th>م</th>
               <th class="col-order">ترتيب</th>
-              <th>العميل</th>
+              <th>اسم العميل</th>
               <th>العنوان</th>
-              <th>كيلو</th>
-              <th>سرافيس</th>
+              <th>كمية الأوردر</th>
+              <th>عدد السرافيس</th>
               <th>الشيف</th>
               <th>السيارة</th>
               <th>موعد التحرك</th>
@@ -433,8 +463,13 @@
     </div>
 
     <div id="delivery" class="section">
-      <div class="brand-title">مشويات صلاح أبو حسن</div>
-      <h1 class="page-title">مخطط توزيع الدليفري</h1>
+      <div class="sheet-header">
+        <img src="logo.jpg" alt="مشويات صلاح أبو حسن" class="sheet-logo" />
+        <h1 class="page-title">مخطط توزيع الدليفري</h1>
+        <div class="date-banner">
+          <input type="date" id="deliveryDate" value="2026-12-30" onchange="saveDate()" />
+        </div>
+      </div>
 
       <div class="form-card" data-form-group="delivery">
         <div class="form-header">
@@ -467,12 +502,22 @@
       <div class="stats-bar" id="deliveryStats">العملاء: 0</div>
 
       <div class="table-wrap">
-        <table>
+        <table id="deliveryTable">
+          <colgroup>
+            <col class="c-num" />
+            <col class="c-order col-order" />
+            <col class="c-name" />
+            <col class="c-address" />
+            <col class="c-driver" />
+            <col class="c-move" />
+            <col class="c-deliver" />
+            <col class="c-del col-del" />
+          </colgroup>
           <thead>
             <tr>
               <th>م</th>
               <th class="col-order">ترتيب</th>
-              <th>العميل</th>
+              <th>اسم العميل</th>
               <th>العنوان</th>
               <th>المندوب</th>
               <th>موعد التحرك</th>
@@ -489,9 +534,10 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const KEY_GRILLS = 'salah_v3_grills';
-    const KEY_DELIVERY = 'salah_v3_delivery';
-    const KEY_DATE = 'salah_v3_date';
+    const KEY_GRILLS = 'salah_v4_grills';
+    const KEY_DELIVERY = 'salah_v4_delivery';
+    const KEY_DATE = 'salah_v4_date';
+    const MIN_ROWS = 16;
     let lastFocusedField = { grills: null, delivery: null };
 
     function getGroupInputs(group) {
@@ -517,13 +563,9 @@
           e.preventDefault();
           const inputs = getGroupInputs(group);
           const idx = inputs.indexOf(input);
-          if (idx < inputs.length - 1) {
-            inputs[idx + 1].focus();
-          } else if (group === 'grills') {
-            addGrillOrder();
-          } else {
-            addDeliveryOrder();
-          }
+          if (idx < inputs.length - 1) inputs[idx + 1].focus();
+          else if (group === 'grills') addGrillOrder();
+          else addDeliveryOrder();
         } else if (e.altKey && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
           e.preventDefault();
           stepFormField(group, e.key === 'ArrowDown' ? 1 : -1);
@@ -556,7 +598,14 @@
       document.getElementById(id).classList.add('active');
     }
 
-    function saveDate() { localStorage.setItem(KEY_DATE, document.getElementById('sheetDate').value); }
+    function saveDate() {
+      const val = document.activeElement?.id === 'deliveryDate'
+        ? document.getElementById('deliveryDate').value
+        : document.getElementById('sheetDate').value;
+      document.getElementById('sheetDate').value = val;
+      document.getElementById('deliveryDate').value = val;
+      localStorage.setItem(KEY_DATE, val);
+    }
 
     function addGrillOrder() {
       const order = {
@@ -606,39 +655,55 @@
       if (cars.includes(prevFilter)) carFilter.value = prevFilter;
 
       const selectedCar = carFilter.value;
+      const filtered = all.map((row, idx) => ({ row, idx })).filter(x => !selectedCar || x.row.car === selectedCar);
       const tbody = document.getElementById('grillsBody');
       tbody.innerHTML = '';
 
-      let totalKg = 0, totalTrays = 0, count = 0;
+      let totalKg = 0, totalTrays = 0;
 
-      all.forEach((row, idx) => {
-        if (selectedCar && row.car !== selectedCar) return;
-        count++;
+      filtered.forEach(({ row, idx }, i) => {
         totalKg += parseNum(row.qty);
         totalTrays += parseNum(row.trays);
-
         const eatText = row.until ? `${row.eat || ''} - ${row.until}` : (row.eat || '');
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td>${count}</td>
+          <td>${i + 1}</td>
           <td class="col-order">
             <div class="order-box">
               <button class="arrow-btn" ${idx === 0 ? 'disabled' : ''} onclick="moveGrill(${idx}, -1)">▲</button>
               <button class="arrow-btn" ${idx === all.length - 1 ? 'disabled' : ''} onclick="moveGrill(${idx}, 1)">▼</button>
             </div>
           </td>
-          <td>${row.name || ''}</td><td>${row.address || ''}</td><td>${row.qty || ''}</td>
-          <td>${row.trays || ''}</td><td>${row.chef || ''}</td><td>${row.car || ''}</td>
-          <td>${row.move || ''}</td><td>${eatText}</td>
+          <td class="td-name">${row.name || ''}</td>
+          <td class="td-address">${row.address || ''}</td>
+          <td class="td-qty">${row.qty || ''}</td>
+          <td class="td-trays">${row.trays || ''}</td>
+          <td class="td-chef">${row.chef || ''}</td>
+          <td>${row.car || ''}</td>
+          <td class="td-move">${row.move || ''}</td>
+          <td class="td-eat">${eatText}</td>
           <td class="col-del"><button class="del-btn" onclick="deleteGrill(${idx})">✕</button></td>
         `;
         tbody.appendChild(tr);
       });
 
+      for (let r = filtered.length; r < MIN_ROWS; r++) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${r + 1}</td>
+          <td class="col-order"></td>
+          <td class="td-name"></td><td class="td-address"></td><td class="td-qty"></td>
+          <td class="td-trays"></td><td class="td-chef"></td><td></td>
+          <td class="td-move"></td><td class="td-eat"></td>
+          <td class="col-del"></td>
+        `;
+        tbody.appendChild(tr);
+      }
+
       totalKg = Math.round(totalKg * 100) / 100;
       totalTrays = Math.round(totalTrays * 100) / 100;
       document.getElementById('grillsStats').textContent =
-        `العملاء: ${count} | الكيلو: ${totalKg} | السرافيس: ${totalTrays}`;
+        `العملاء: ${filtered.length} | الكيلو: ${totalKg} | السرافيس: ${totalTrays}`;
     }
 
     function addDeliveryOrder() {
@@ -700,6 +765,12 @@
         tbody.appendChild(tr);
       });
 
+      for (let r = list.length; r < MIN_ROWS; r++) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${r + 1}</td><td class="col-order"></td><td></td><td></td><td></td><td></td><td></td><td class="col-del"></td>`;
+        tbody.appendChild(tr);
+      }
+
       document.getElementById('deliveryStats').textContent = `العملاء: ${list.length}`;
     }
 
@@ -736,7 +807,11 @@
       reader.onload = () => {
         try {
           const d = JSON.parse(reader.result);
-          if (d.date) { document.getElementById('sheetDate').value = d.date; saveDate(); }
+          if (d.date) {
+            document.getElementById('sheetDate').value = d.date;
+            document.getElementById('deliveryDate').value = d.date;
+            localStorage.setItem(KEY_DATE, d.date);
+          }
           if (Array.isArray(d.grills)) saveList(KEY_GRILLS, d.grills);
           if (Array.isArray(d.delivery)) saveList(KEY_DELIVERY, d.delivery);
           renderGrills();
@@ -748,7 +823,10 @@
     }
 
     const savedDate = localStorage.getItem(KEY_DATE);
-    if (savedDate) document.getElementById('sheetDate').value = savedDate;
+    if (savedDate) {
+      document.getElementById('sheetDate').value = savedDate;
+      document.getElementById('deliveryDate').value = savedDate;
+    }
     renderGrills();
     renderDelivery();
 
