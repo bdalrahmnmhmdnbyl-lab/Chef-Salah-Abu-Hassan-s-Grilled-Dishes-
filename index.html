@@ -7,297 +7,419 @@
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#7b1113" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary: #7b1113;
-      --primary-dark: #5a0c0e;
-      --gold: #d4a017;
-      --gold-light: #e6c67c;
-      --cream: #f4e8da;
-      --bg: #f8f5f2;
+      --primary: #8e0f18;
+      --primary-dark: #63080f;
+      --amber: #f3ab3b;
+      --cream: #f7efe6;
       --card: #ffffff;
-      --border: #cbb3b3;
-      --text: #1c1212;
+      --border: #d9c4be;
+      --text: #1b1414;
     }
 
     * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
 
     body {
       margin: 0;
-      padding: 16px;
-      background-color: var(--bg);
+      padding: 14px;
+      background: var(--cream);
       color: var(--text);
       font-size: 16px;
     }
 
-    #splashScreen {
-      position: fixed;
-      inset: 0;
-      background-color: var(--cream);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-      padding: 20px;
-      transition: opacity 0.35s ease, visibility 0.35s ease;
-    }
+    .app-wrap { max-width: 1180px; margin: 0 auto; }
 
-    #splashScreen.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    #splashScreen img {
-      max-width: 92%;
-      width: 480px;
-      height: auto;
-      border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(123, 17, 19, 0.14);
-      margin-bottom: 24px;
-    }
-
-    .enter-btn {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 14px 40px;
-      border-radius: 30px;
-      font-size: 20px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(123, 17, 19, 0.32);
-    }
-
-    .container {
-      max-width: 1220px;
-      margin: 0 auto;
-      background: var(--card);
-      border-radius: 12px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.09);
-      padding: 22px;
-      border-top: 7px solid var(--primary);
-    }
-
-    .header { text-align: center; margin-bottom: 18px; }
-    .header-logo { max-width: 250px; width: 100%; height: auto; border-radius: 10px; margin-bottom: 8px; cursor: pointer; }
-
-    .date-bar {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--gold-light);
-      color: #1c1212;
-      padding: 8px 22px;
-      border-radius: 22px;
-      font-weight: 800;
-      font-size: 17px;
-    }
-
-    .date-bar input {
-      background: transparent;
-      border: 1.5px dashed rgba(0,0,0,0.35);
-      border-radius: 6px;
-      font-weight: 800;
-      font-size: 17px;
-      text-align: center;
-      color: #1c1212;
-      padding: 2px 8px;
-      width: 210px;
-    }
-
-    .tabs, .actions {
-      display: flex;
+    .top-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin: 16px 0;
+      margin-bottom: 16px;
     }
 
-    .tab-btn {
-      padding: 11px 26px;
-      border: 2px solid var(--primary);
+    .top-tab {
       background: #fff;
       color: var(--primary);
-      font-size: 17px;
-      font-weight: 800;
-      border-radius: 9px;
+      border: 2px solid #e7d8d2;
+      border-radius: 14px;
+      padding: 12px 10px;
+      font-size: 18px;
+      font-weight: 900;
       cursor: pointer;
     }
 
-    .tab-btn.active { background: var(--primary); color: #fff; }
+    .top-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
 
-    .btn {
-      padding: 10px 16px;
-      border: none;
-      border-radius: 9px;
-      font-weight: 800;
-      font-size: 15px;
-      cursor: pointer;
+    .brand-title {
+      text-align: center;
+      color: var(--primary);
+      font-size: 22px;
+      font-weight: 900;
+      margin: 6px 0 2px;
+    }
+
+    .page-title {
+      text-align: center;
+      color: #151515;
+      font-size: 36px;
+      font-weight: 900;
+      margin: 0 0 14px;
+    }
+
+    .date-box-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .date-pill {
+      background: var(--amber);
+      color: #181818;
+      border-radius: 16px;
+      padding: 10px 22px;
       display: inline-flex;
       align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .date-pill input[type="date"] {
+      border: none;
+      background: transparent;
+      font-size: 20px;
+      font-weight: 900;
+      color: #181818;
+      cursor: pointer;
+    }
+
+    .form-card {
+      background: var(--card);
+      border-top: 6px solid var(--primary);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 6px 22px rgba(123, 17, 19, 0.08);
+      margin-bottom: 18px;
+    }
+
+    .form-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .form-hint {
+      font-size: 14px;
+      font-weight: 800;
+      color: #5b4b4b;
+    }
+
+    .form-nav-arrows {
+      display: inline-flex;
       gap: 6px;
     }
 
-    .btn-add { background: #2e7d32; color: #fff; }
-    .btn-print { background: var(--primary); color: #fff; }
-    .btn-pdf { background: #c62828; color: #fff; }
-    .btn-clear { background: #616161; color: #fff; }
-    .btn-home { background: var(--gold); color: #1c1212; }
-    .btn-backup { background: #37474f; color: #fff; }
+    .nav-arrow-btn {
+      background: var(--cream);
+      color: var(--primary-dark);
+      border: 1.5px solid var(--primary);
+      border-radius: 9px;
+      padding: 5px 12px;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+    }
 
-    .table-wrapper { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 840px; background: #fff; }
+    .nav-arrow-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px 18px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #1b1414;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.8px solid #d7ccc8;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #111;
+      background: #fff;
+    }
+
+    .field input:focus {
+      outline: 2.5px solid var(--primary);
+      border-color: var(--primary);
+      background: #fffdfa;
+    }
+
+    .form-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 18px;
+      font-size: 19px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 17px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .filter-select {
+      background: #fff;
+      color: var(--primary);
+      border: 2px solid #d9c4be;
+      border-radius: 14px;
+      padding: 11px 22px;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      min-width: 220px;
+      text-align: center;
+    }
+
+    .stats-bar {
+      text-align: center;
+      font-size: 21px;
+      font-weight: 900;
+      color: #161616;
+      margin: 12px 0 16px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+
+    table { width: 100%; border-collapse: collapse; min-width: 920px; }
 
     th {
       background: var(--primary);
       color: #fff;
-      padding: 12px 8px;
-      font-size: 15.5px;
-      font-weight: 800;
+      padding: 13px 8px;
+      font-size: 17px;
+      font-weight: 900;
       border: 1px solid var(--primary-dark);
       white-space: nowrap;
-      letter-spacing: 0.2px;
     }
 
     td {
       border: 1px solid var(--border);
-      padding: 5px;
-      text-align: center;
-      vertical-align: middle;
-    }
-
-    td input {
-      width: 100%;
-      border: none;
       padding: 8px 6px;
       text-align: center;
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: 700;
-      background: transparent;
-      color: #111111;
+      color: #111;
     }
 
-    td input:focus {
-      outline: 2.5px solid var(--gold);
-      background: #fffdf4;
-      border-radius: 5px;
-    }
-
-    .row-num { font-weight: 800; color: var(--primary); width: 44px; font-size: 16px; }
-
-    .move-box {
+    .order-box {
       display: inline-flex;
       flex-direction: column;
       gap: 3px;
       align-items: center;
     }
 
-    .btn-move {
-      background: #f4e8da;
-      color: var(--primary-dark);
-      border: 1.5px solid var(--primary);
-      border-radius: 6px;
+    .arrow-btn {
       width: 34px;
-      height: 26px;
-      line-height: 1;
-      font-size: 13px;
-      font-weight: 800;
+      height: 24px;
+      border-radius: 6px;
+      border: 1.5px solid var(--primary);
+      background: var(--cream);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 900;
       cursor: pointer;
+      line-height: 1;
     }
 
-    .btn-move:hover:not(:disabled) {
-      background: var(--primary);
-      color: #fff;
-    }
+    .arrow-btn:disabled { opacity: 0.3; cursor: not-allowed; }
 
-    .btn-move:disabled {
-      opacity: 0.3;
-      cursor: not-allowed;
-    }
-
-    .btn-del {
+    .del-btn {
       background: #fbe9e7;
       color: #b71c1c;
       border: 1.5px solid #e57373;
+      border-radius: 8px;
       padding: 5px 10px;
-      border-radius: 7px;
+      font-weight: 900;
       cursor: pointer;
-      font-weight: 800;
-      font-size: 14px;
     }
 
-    .summary {
-      margin-top: 14px;
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-      font-weight: 800;
-      color: var(--primary);
-      font-size: 17px;
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .home-card {
+      background: #fff;
+      border-top: 6px solid var(--primary);
+      border-radius: 18px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 6px 22px rgba(123, 17, 19, 0.08);
     }
 
-    .tab-content { display: none; }
-    .tab-content.active { display: block; }
+    .home-card img {
+      max-width: 340px;
+      width: 100%;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1b1414;
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; }
 
     @page { size: A4 landscape; margin: 8mm; }
     @media print {
-      body { background: #fff; padding: 0; font-size: 13px; }
-      #splashScreen, .tabs, .actions, .no-print, .col-move, .col-del { display: none !important; }
-      .container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
-      .date-bar input, td input { border: none; font-size: 13px; }
-      th, .date-bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      table { min-width: 100%; }
-      th { font-size: 13.5px; padding: 7px 5px; }
-      .header-logo { max-width: 200px; }
+      body { background: #fff; padding: 0; }
+      .top-tabs, .form-card, .toolbar, .col-order, .col-del, .toast { display: none !important; }
+      .table-wrap { box-shadow: none; }
+      th, .date-pill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
 </head>
 <body>
-  <div id="splashScreen">
-    <img src="logo.jpg" alt="مشويات صلاح أبو حسن" />
-    <button class="enter-btn" onclick="enterApp()">دخول إلى البرنامج</button>
-  </div>
+  <div class="app-wrap">
+    <div class="top-tabs">
+      <button class="top-tab" onclick="switchSection('home', this)">الرئيسية</button>
+      <button class="top-tab active" onclick="switchSection('grills', this)">الشوايات</button>
+      <button class="top-tab" onclick="switchSection('delivery', this)">الدليفري</button>
+    </div>
 
-  <div class="container" id="printArea">
-    <div class="header">
-      <img src="logo.jpg" alt="مشويات صلاح أبو حسن" class="header-logo" onclick="showSplash()" title="اضغط للعودة للواجهة" />
-      <div id="activeTitle" style="font-size: 24px; font-weight: 800; margin-bottom: 8px; color: var(--primary);">مخطط توزيع الشوايات</div>
-      <div class="date-bar">
-        <span>التاريخ:</span>
-        <input type="text" id="sheetDate" value="الأربعاء 30 / 12 / 2026" oninput="saveDate()" />
+    <div id="home" class="section home-card">
+      <img src="logo.jpg" alt="مشويات صلاح أبو حسن" />
+      <h2 style="color:var(--primary);margin:0 0 14px;">نظام توزيع الشوايات والدليفري</h2>
+      <div class="toolbar-row">
+        <button class="btn-primary" onclick="exportBackup()">💾 تصدير نسخة JSON</button>
+        <button class="btn-secondary" onclick="document.getElementById('importInput').click()">📥 استيراد نسخة JSON</button>
+        <input type="file" id="importInput" accept=".json" style="display:none" onchange="importBackup(event)" />
       </div>
     </div>
 
-    <div class="tabs no-print">
-      <button class="tab-btn active" onclick="switchTab('grills', this)">🔥 توزيع الشوايات</button>
-      <button class="tab-btn" onclick="switchTab('delivery', this)">🛵 توزيع الدليفري</button>
-    </div>
+    <div id="grills" class="section active">
+      <div class="brand-title">مشويات صلاح أبو حسن</div>
+      <h1 class="page-title">مخطط توزيع الشوايات</h1>
 
-    <div class="actions no-print">
-      <button class="btn btn-home" onclick="showSplash()">🏠 الواجهة</button>
-      <button class="btn btn-add" onclick="addRow()">➕ إضافة صف</button>
-      <button class="btn btn-print" onclick="printSheet()">🖨️ طباعة</button>
-      <button class="btn btn-pdf" onclick="saveAsPDF()">📄 حفظ PDF بالاسم</button>
-      <button class="btn btn-backup" onclick="exportBackup()">💾 تصدير نسخة</button>
-      <button class="btn btn-backup" onclick="document.getElementById('importFile').click()">📥 استيراد نسخة</button>
-      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)" />
-      <button class="btn btn-clear" onclick="clearCurrentTab()">🗑️ مسح الجدول الحالي</button>
-    </div>
+      <div class="date-box-wrap">
+        <div class="date-pill">
+          <input type="date" id="sheetDate" value="2026-12-30" onchange="saveDate()" />
+        </div>
+      </div>
 
-    <div id="grills" class="tab-content active">
-      <div class="table-wrapper">
+      <div class="form-card" data-form-group="grills">
+        <div class="form-header">
+          <span class="form-hint">Enter للتنقل بين الحقول • أسهم التنقل السريع للإدخال</span>
+          <div class="form-nav-arrows">
+            <button type="button" class="nav-arrow-btn" onclick="stepFormField('grills', -1)">▲ الحقل السابق</button>
+            <button type="button" class="nav-arrow-btn" onclick="stepFormField('grills', 1)">▼ الحقل التالي</button>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label>اسم العميل</label><input type="text" id="g_name" /></div>
+          <div class="field"><label>العنوان</label><input type="text" id="g_address" /></div>
+          <div class="field"><label>كمية الأوردر (كيلو)</label><input type="text" id="g_qty" inputmode="decimal" /></div>
+          <div class="field"><label>عدد السرافيس</label><input type="text" id="g_trays" inputmode="decimal" /></div>
+          <div class="field"><label>الشيف</label><input type="text" id="g_chef" /></div>
+          <div class="field"><label>السيارة</label><input type="text" id="g_car" /></div>
+          <div class="field"><label>موعد التحرك</label><input type="time" id="g_move" /></div>
+          <div class="field"><label>موعد الأكل</label><input type="time" id="g_eat" /></div>
+          <div class="field"><label>الأكل حتى (اختياري)</label><input type="time" id="g_until" /></div>
+          <div class="form-actions">
+            <button class="btn-primary" onclick="addGrillOrder()">إضافة العميل</button>
+            <button class="btn-secondary" onclick="clearGrillForm()">تفريغ الحقول</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <select id="carFilter" class="filter-select" onchange="renderGrills()">
+            <option value="">كل السيارات</option>
+          </select>
+          <button class="btn-primary" onclick="window.print()">حفظ PDF للطباعة</button>
+        </div>
+        <button class="btn-secondary" onclick="copyWhatsApp('grills')">نسخ للواتساب</button>
+      </div>
+
+      <div class="stats-bar" id="grillsStats">العملاء: 0 | الكيلو: 0 | السرافيس: 0</div>
+
+      <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>م</th>
-              <th class="col-move">ترتيب</th>
-              <th>اسم العميل</th>
+              <th class="col-order">ترتيب</th>
+              <th>العميل</th>
               <th>العنوان</th>
-              <th>كمية الأوردر</th>
-              <th>عدد السرافيس</th>
+              <th>كيلو</th>
+              <th>سرافيس</th>
               <th>الشيف</th>
               <th>السيارة</th>
               <th>موعد التحرك</th>
@@ -308,17 +430,49 @@
           <tbody id="grillsBody"></tbody>
         </table>
       </div>
-      <div class="summary" id="grillsSummary"></div>
     </div>
 
-    <div id="delivery" class="tab-content">
-      <div class="table-wrapper">
+    <div id="delivery" class="section">
+      <div class="brand-title">مشويات صلاح أبو حسن</div>
+      <h1 class="page-title">مخطط توزيع الدليفري</h1>
+
+      <div class="form-card" data-form-group="delivery">
+        <div class="form-header">
+          <span class="form-hint">Enter للتنقل بين الحقول • أسهم التنقل السريع للإدخال</span>
+          <div class="form-nav-arrows">
+            <button type="button" class="nav-arrow-btn" onclick="stepFormField('delivery', -1)">▲ الحقل السابق</button>
+            <button type="button" class="nav-arrow-btn" onclick="stepFormField('delivery', 1)">▼ الحقل التالي</button>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label>اسم العميل</label><input type="text" id="d_name" /></div>
+          <div class="field"><label>العنوان</label><input type="text" id="d_address" /></div>
+          <div class="field"><label>المندوب</label><input type="text" id="d_driver" /></div>
+          <div class="field"><label>موعد التحرك</label><input type="time" id="d_move" /></div>
+          <div class="field"><label>موعد التسليم</label><input type="time" id="d_deliver" /></div>
+          <div class="form-actions">
+            <button class="btn-primary" onclick="addDeliveryOrder()">إضافة العميل</button>
+            <button class="btn-secondary" onclick="clearDeliveryForm()">تفريغ الحقول</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <button class="btn-primary" onclick="window.print()">حفظ PDF للطباعة</button>
+          <button class="btn-secondary" onclick="copyWhatsApp('delivery')">نسخ للواتساب</button>
+        </div>
+      </div>
+
+      <div class="stats-bar" id="deliveryStats">العملاء: 0</div>
+
+      <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>م</th>
-              <th class="col-move">ترتيب</th>
-              <th>اسم العميل</th>
+              <th class="col-order">ترتيب</th>
+              <th>العميل</th>
               <th>العنوان</th>
               <th>المندوب</th>
               <th>موعد التحرك</th>
@@ -329,184 +483,245 @@
           <tbody id="deliveryBody"></tbody>
         </table>
       </div>
-      <div class="summary" id="deliverySummary"></div>
     </div>
   </div>
 
+  <div class="toast" id="toast"></div>
+
   <script>
-    let currentTab = 'grills';
-    const DEFAULT_ROWS = 16;
-    const grillsCols = ['name', 'address', 'qty', 'trays', 'chef', 'car', 'moveTime', 'eatTime'];
-    const deliveryCols = ['name', 'address', 'driver', 'moveTime', 'deliverTime'];
+    const KEY_GRILLS = 'salah_v3_grills';
+    const KEY_DELIVERY = 'salah_v3_delivery';
+    const KEY_DATE = 'salah_v3_date';
+    let lastFocusedField = { grills: null, delivery: null };
 
-    function enterApp() { document.getElementById('splashScreen').classList.add('hidden'); }
-    function showSplash() { document.getElementById('splashScreen').classList.remove('hidden'); }
+    function getGroupInputs(group) {
+      return [...document.querySelectorAll(`[data-form-group="${group}"] .field input`)];
+    }
 
-    function parseNum(val) {
-      const n = parseFloat(String(val || '').replace(/[^0-9.]/g, ''));
+    function stepFormField(group, delta) {
+      const inputs = getGroupInputs(group);
+      if (!inputs.length) return;
+      const active = document.activeElement;
+      let idx = inputs.indexOf(active);
+      if (idx === -1) idx = inputs.indexOf(lastFocusedField[group]);
+      const nextIdx = idx === -1 ? 0 : (idx + delta + inputs.length) % inputs.length;
+      inputs[nextIdx].focus();
+      lastFocusedField[group] = inputs[nextIdx];
+    }
+
+    document.querySelectorAll('[data-form-group] .field input').forEach(input => {
+      const group = input.closest('[data-form-group]').dataset.formGroup;
+      input.addEventListener('focus', () => { lastFocusedField[group] = input; });
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const inputs = getGroupInputs(group);
+          const idx = inputs.indexOf(input);
+          if (idx < inputs.length - 1) {
+            inputs[idx + 1].focus();
+          } else if (group === 'grills') {
+            addGrillOrder();
+          } else {
+            addDeliveryOrder();
+          }
+        } else if (e.altKey && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+          e.preventDefault();
+          stepFormField(group, e.key === 'ArrowDown' ? 1 : -1);
+        }
+      });
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function loadList(key) {
+      try { return JSON.parse(localStorage.getItem(key) || '[]') || []; }
+      catch (_) { return []; }
+    }
+
+    function saveList(key, list) { localStorage.setItem(key, JSON.stringify(list)); }
+    function parseNum(v) {
+      const n = parseFloat(String(v || '').replace(/[^0-9.]/g, ''));
       return Number.isFinite(n) ? n : 0;
     }
 
-    function loadData(key, cols) {
-      try {
-        const saved = JSON.parse(localStorage.getItem(key) || 'null');
-        if (Array.isArray(saved) && saved.length) return saved;
-      } catch (_) {}
-      return Array.from({ length: DEFAULT_ROWS }, () => Object.fromEntries(cols.map(c => [c, ''])));
+    function switchSection(id, btn) {
+      document.querySelectorAll('.top-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
     }
 
-    function saveData(key, data) { localStorage.setItem(key, JSON.stringify(data)); }
-    function saveDate() { localStorage.setItem('salah_date', document.getElementById('sheetDate').value); }
+    function saveDate() { localStorage.setItem(KEY_DATE, document.getElementById('sheetDate').value); }
 
-    function moveRow(tab, idx, direction) {
-      const isGrills = tab === 'grills';
-      const cols = isGrills ? grillsCols : deliveryCols;
-      const key = isGrills ? 'salah_grills' : 'salah_delivery';
-      const data = loadData(key, cols);
-      const targetIdx = idx + direction;
-      if (targetIdx < 0 || targetIdx >= data.length) return;
-      [data[idx], data[targetIdx]] = [data[targetIdx], data[idx]];
-      saveData(key, data);
-      renderTable(tab);
+    function addGrillOrder() {
+      const order = {
+        name: g_name.value.trim(), address: g_address.value.trim(), qty: g_qty.value.trim(),
+        trays: g_trays.value.trim(), chef: g_chef.value.trim(), car: g_car.value.trim(),
+        move: g_move.value, eat: g_eat.value, until: g_until.value
+      };
+      if (!order.name && !order.address) return showToast('اكتب اسم العميل أو العنوان');
+      const list = loadList(KEY_GRILLS);
+      list.push(order);
+      saveList(KEY_GRILLS, list);
+      clearGrillForm();
+      renderGrills();
+      g_name.focus();
+      showToast('تمت إضافة العميل');
     }
 
-    function renderTable(tab) {
-      const isGrills = tab === 'grills';
-      const cols = isGrills ? grillsCols : deliveryCols;
-      const key = isGrills ? 'salah_grills' : 'salah_delivery';
-      const tbody = document.getElementById(isGrills ? 'grillsBody' : 'deliveryBody');
-      const data = loadData(key, cols);
+    function clearGrillForm() {
+      ['g_name','g_address','g_qty','g_trays','g_chef','g_car','g_move','g_eat','g_until'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+    }
 
+    function moveGrill(idx, dir) {
+      const list = loadList(KEY_GRILLS);
+      const target = idx + dir;
+      if (target < 0 || target >= list.length) return;
+      [list[idx], list[target]] = [list[target], list[idx]];
+      saveList(KEY_GRILLS, list);
+      renderGrills();
+    }
+
+    function deleteGrill(idx) {
+      const list = loadList(KEY_GRILLS);
+      list.splice(idx, 1);
+      saveList(KEY_GRILLS, list);
+      renderGrills();
+    }
+
+    function renderGrills() {
+      const all = loadList(KEY_GRILLS);
+      const carFilter = document.getElementById('carFilter');
+      const prevFilter = carFilter.value;
+      const cars = [...new Set(all.map(x => x.car).filter(Boolean))];
+      carFilter.innerHTML = '<option value="">كل السيارات</option>' +
+        cars.map(c => `<option value="${c}">${c}</option>`).join('');
+      if (cars.includes(prevFilter)) carFilter.value = prevFilter;
+
+      const selectedCar = carFilter.value;
+      const tbody = document.getElementById('grillsBody');
       tbody.innerHTML = '';
-      data.forEach((row, idx) => {
+
+      let totalKg = 0, totalTrays = 0, count = 0;
+
+      all.forEach((row, idx) => {
+        if (selectedCar && row.car !== selectedCar) return;
+        count++;
+        totalKg += parseNum(row.qty);
+        totalTrays += parseNum(row.trays);
+
+        const eatText = row.until ? `${row.eat || ''} - ${row.until}` : (row.eat || '');
         const tr = document.createElement('tr');
-
-        const tdNum = document.createElement('td');
-        tdNum.className = 'row-num';
-        tdNum.textContent = idx + 1;
-        tr.appendChild(tdNum);
-
-        const tdMove = document.createElement('td');
-        tdMove.className = 'col-move';
-        const box = document.createElement('div');
-        box.className = 'move-box';
-
-        const upBtn = document.createElement('button');
-        upBtn.type = 'button';
-        upBtn.className = 'btn-move';
-        upBtn.textContent = '▲';
-        upBtn.title = 'تحريك لأعلى';
-        upBtn.disabled = idx === 0;
-        upBtn.onclick = () => moveRow(tab, idx, -1);
-
-        const downBtn = document.createElement('button');
-        downBtn.type = 'button';
-        downBtn.className = 'btn-move';
-        downBtn.textContent = '▼';
-        downBtn.title = 'تحريك لأسفل';
-        downBtn.disabled = idx === data.length - 1;
-        downBtn.onclick = () => moveRow(tab, idx, 1);
-
-        box.appendChild(upBtn);
-        box.appendChild(downBtn);
-        tdMove.appendChild(box);
-        tr.appendChild(tdMove);
-
-        cols.forEach(col => {
-          const td = document.createElement('td');
-          const input = document.createElement('input');
-          input.type = 'text';
-          input.value = row[col] || '';
-          input.addEventListener('input', (e) => {
-            data[idx][col] = e.target.value;
-            saveData(key, data);
-            updateSummaries();
-          });
-          td.appendChild(input);
-          tr.appendChild(td);
-        });
-
-        const tdDel = document.createElement('td');
-        tdDel.className = 'col-del';
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'btn-del';
-        btn.textContent = '✕';
-        btn.onclick = () => {
-          data.splice(idx, 1);
-          saveData(key, data);
-          renderTable(tab);
-        };
-        tdDel.appendChild(btn);
-        tr.appendChild(tdDel);
-
+        tr.innerHTML = `
+          <td>${count}</td>
+          <td class="col-order">
+            <div class="order-box">
+              <button class="arrow-btn" ${idx === 0 ? 'disabled' : ''} onclick="moveGrill(${idx}, -1)">▲</button>
+              <button class="arrow-btn" ${idx === all.length - 1 ? 'disabled' : ''} onclick="moveGrill(${idx}, 1)">▼</button>
+            </div>
+          </td>
+          <td>${row.name || ''}</td><td>${row.address || ''}</td><td>${row.qty || ''}</td>
+          <td>${row.trays || ''}</td><td>${row.chef || ''}</td><td>${row.car || ''}</td>
+          <td>${row.move || ''}</td><td>${eatText}</td>
+          <td class="col-del"><button class="del-btn" onclick="deleteGrill(${idx})">✕</button></td>
+        `;
         tbody.appendChild(tr);
       });
 
-      updateSummaries();
+      totalKg = Math.round(totalKg * 100) / 100;
+      totalTrays = Math.round(totalTrays * 100) / 100;
+      document.getElementById('grillsStats').textContent =
+        `العملاء: ${count} | الكيلو: ${totalKg} | السرافيس: ${totalTrays}`;
     }
 
-    function updateSummaries() {
-      const grillsData = loadData('salah_grills', grillsCols);
-      const activeGrills = grillsData.filter(r => Object.values(r).some(v => String(v || '').trim() !== '')).length;
-      const totalKg = Math.round(grillsData.reduce((s, r) => s + parseNum(r.qty), 0) * 100) / 100;
-      const totalTrays = Math.round(grillsData.reduce((s, r) => s + parseNum(r.trays), 0) * 100) / 100;
-      document.getElementById('grillsSummary').innerHTML =
-        `<span>عدد الأوردرات: ${activeGrills}</span>` +
-        (totalKg ? `<span>إجمالي الكميات: ${totalKg} كيلو</span>` : '') +
-        (totalTrays ? `<span>إجمالي السرافيس: ${totalTrays}</span>` : '');
-
-      const delData = loadData('salah_delivery', deliveryCols);
-      const activeDel = delData.filter(r => Object.values(r).some(v => String(v || '').trim() !== '')).length;
-      document.getElementById('deliverySummary').innerHTML = `<span>عدد أوردرات الدليفري: ${activeDel}</span>`;
+    function addDeliveryOrder() {
+      const order = {
+        name: d_name.value.trim(), address: d_address.value.trim(), driver: d_driver.value.trim(),
+        move: d_move.value, deliver: d_deliver.value
+      };
+      if (!order.name && !order.address) return showToast('اكتب اسم العميل أو العنوان');
+      const list = loadList(KEY_DELIVERY);
+      list.push(order);
+      saveList(KEY_DELIVERY, list);
+      clearDeliveryForm();
+      renderDelivery();
+      d_name.focus();
+      showToast('تمت إضافة العميل');
     }
 
-    function switchTab(tab, btn) {
-      currentTab = tab;
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-      document.getElementById(tab).classList.add('active');
-      document.getElementById('activeTitle').textContent = tab === 'grills' ? 'مخطط توزيع الشوايات' : 'مخطط توزيع الدليفري';
+    function clearDeliveryForm() {
+      ['d_name','d_address','d_driver','d_move','d_deliver'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
     }
 
-    function addRow() {
-      const isGrills = currentTab === 'grills';
-      const cols = isGrills ? grillsCols : deliveryCols;
-      const key = isGrills ? 'salah_grills' : 'salah_delivery';
-      const data = loadData(key, cols);
-      data.push(Object.fromEntries(cols.map(c => [c, ''])));
-      saveData(key, data);
-      renderTable(currentTab);
+    function moveDelivery(idx, dir) {
+      const list = loadList(KEY_DELIVERY);
+      const target = idx + dir;
+      if (target < 0 || target >= list.length) return;
+      [list[idx], list[target]] = [list[target], list[idx]];
+      saveList(KEY_DELIVERY, list);
+      renderDelivery();
     }
 
-    function clearCurrentTab() {
-      if (!confirm('هل أنت متأكد من مسح جميع بيانات الجدول الحالي؟')) return;
-      localStorage.removeItem(currentTab === 'grills' ? 'salah_grills' : 'salah_delivery');
-      renderTable(currentTab);
+    function deleteDelivery(idx) {
+      const list = loadList(KEY_DELIVERY);
+      list.splice(idx, 1);
+      saveList(KEY_DELIVERY, list);
+      renderDelivery();
     }
 
-    function getFileName() {
-      const title = currentTab === 'grills' ? 'توزيع_الشوايات' : 'توزيع_الدليفري';
-      const dateVal = (document.getElementById('sheetDate').value || '').trim().replace(/[\/\s]+/g, '_');
-      return `${title}_${dateVal}`;
+    function renderDelivery() {
+      const list = loadList(KEY_DELIVERY);
+      const tbody = document.getElementById('deliveryBody');
+      tbody.innerHTML = '';
+
+      list.forEach((row, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td class="col-order">
+            <div class="order-box">
+              <button class="arrow-btn" ${idx === 0 ? 'disabled' : ''} onclick="moveDelivery(${idx}, -1)">▲</button>
+              <button class="arrow-btn" ${idx === list.length - 1 ? 'disabled' : ''} onclick="moveDelivery(${idx}, 1)">▼</button>
+            </div>
+          </td>
+          <td>${row.name || ''}</td><td>${row.address || ''}</td><td>${row.driver || ''}</td>
+          <td>${row.move || ''}</td><td>${row.deliver || ''}</td>
+          <td class="col-del"><button class="del-btn" onclick="deleteDelivery(${idx})">✕</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('deliveryStats').textContent = `العملاء: ${list.length}`;
     }
 
-    function printSheet() {
-      const oldTitle = document.title;
-      document.title = getFileName();
-      window.print();
-      setTimeout(() => { document.title = oldTitle; }, 1000);
+    function copyWhatsApp(type) {
+      const dateStr = document.getElementById('sheetDate').value || '';
+      let text = '';
+      if (type === 'grills') {
+        const car = document.getElementById('carFilter').value;
+        const list = loadList(KEY_GRILLS).filter(r => !car || r.car === car);
+        text = `*مشويات صلاح أبو حسن - توزيع الشوايات (${dateStr})*\n\n` +
+          list.map((r, i) => `${i + 1}. ${r.name} | ${r.address} | ${r.qty || 0} ك | ${r.trays || 0} س | شيف: ${r.chef || '-'} | سيارة: ${r.car || '-'} | تحرك: ${r.move || '-'} | أكل: ${r.eat || '-'}${r.until ? ` - ${r.until}` : ''}`).join('\n');
+      } else {
+        const list = loadList(KEY_DELIVERY);
+        text = `*مشويات صلاح أبو حسن - توزيع الدليفري (${dateStr})*\n\n` +
+          list.map((r, i) => `${i + 1}. ${r.name} | ${r.address} | مندوب: ${r.driver || '-'} | تحرك: ${r.move || '-'} | تسليم: ${r.deliver || '-'}`).join('\n');
+      }
+      navigator.clipboard?.writeText(text);
+      showToast('تم نسخ التوزيع للواتساب');
     }
-
-    function saveAsPDF() { printSheet(); }
 
     function exportBackup() {
-      const payload = {
-        date: document.getElementById('sheetDate').value,
-        grills: loadData('salah_grills', grillsCols),
-        delivery: loadData('salah_delivery', deliveryCols)
-      };
+      const payload = { date: document.getElementById('sheetDate').value, grills: loadList(KEY_GRILLS), delivery: loadList(KEY_DELIVERY) };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -520,21 +735,22 @@
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const data = JSON.parse(reader.result);
-          if (data.date) { document.getElementById('sheetDate').value = data.date; saveDate(); }
-          if (Array.isArray(data.grills)) saveData('salah_grills', data.grills);
-          if (Array.isArray(data.delivery)) saveData('salah_delivery', data.delivery);
-          renderTable('grills');
-          renderTable('delivery');
-        } catch (_) { alert('ملف النسخة الاحتياطية غير صالح'); }
+          const d = JSON.parse(reader.result);
+          if (d.date) { document.getElementById('sheetDate').value = d.date; saveDate(); }
+          if (Array.isArray(d.grills)) saveList(KEY_GRILLS, d.grills);
+          if (Array.isArray(d.delivery)) saveList(KEY_DELIVERY, d.delivery);
+          renderGrills();
+          renderDelivery();
+          showToast('تم استيراد النسخة');
+        } catch (_) { showToast('ملف غير صالح'); }
       };
       reader.readAsText(file);
     }
 
-    const savedDate = localStorage.getItem('salah_date');
+    const savedDate = localStorage.getItem(KEY_DATE);
     if (savedDate) document.getElementById('sheetDate').value = savedDate;
-    renderTable('grills');
-    renderTable('delivery');
+    renderGrills();
+    renderDelivery();
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(console.error);
