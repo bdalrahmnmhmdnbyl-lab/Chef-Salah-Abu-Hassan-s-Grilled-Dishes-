@@ -237,59 +237,74 @@
       min-width: 960px;
     }
 
-    /* نسب أعمدة الشوايات حسب طلبك */
-    #grillsTable col.c-num { width: 44px; }
-    #grillsTable col.c-order { width: 54px; }
-    #grillsTable col.c-name { width: 17%; }
+    /* نسب أعمدة الشوايات */
+    #grillsTable col.c-num { width: 42px; }
+    #grillsTable col.c-order { width: 52px; }
+    #grillsTable col.c-name { width: 17.5%; }
     #grillsTable col.c-address { width: 20%; }
-    #grillsTable col.c-qty { width: 8%; }
+    #grillsTable col.c-qty { width: 7.5%; }
     #grillsTable col.c-trays { width: 7.5%; }
-    #grillsTable col.c-chef { width: 18.5%; }
-    #grillsTable col.c-car { width: 10.5%; }
+    #grillsTable col.c-chef { width: 19%; }
+    #grillsTable col.c-car { width: 10%; }
     #grillsTable col.c-move { width: 8%; }
     #grillsTable col.c-eat { width: 8.5%; }
-    #grillsTable col.c-del { width: 52px; }
+    #grillsTable col.c-del { width: 50px; }
 
     /* نسب أعمدة الدليفري */
-    #deliveryTable col.c-num { width: 48px; }
-    #deliveryTable col.c-order { width: 58px; }
+    #deliveryTable col.c-num { width: 46px; }
+    #deliveryTable col.c-order { width: 56px; }
     #deliveryTable col.c-name { width: 22%; }
     #deliveryTable col.c-address { width: 27%; }
     #deliveryTable col.c-driver { width: 19%; }
     #deliveryTable col.c-move { width: 16%; }
     #deliveryTable col.c-deliver { width: 16%; }
-    #deliveryTable col.c-del { width: 56px; }
+    #deliveryTable col.c-del { width: 54px; }
 
     th {
       background: var(--primary);
       color: #fff;
-      padding: 10px 6px;
-      font-size: 15px;
+      padding: 8px 4px;
+      font-size: 13.5px;
       font-weight: 900;
       border: 1px solid var(--primary-dark);
-      line-height: 1.25;
+      line-height: 1.2;
       word-break: break-word;
+      vertical-align: middle;
+    }
+
+    .th-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .th-icon {
+      width: 22px;
+      height: 22px;
+      fill: #fff;
+      flex-shrink: 0;
     }
 
     td {
       border: 1px solid var(--border);
-      padding: 7px 5px;
+      padding: 6px 4px;
       text-align: center;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       color: #111;
       word-break: break-word;
       vertical-align: middle;
     }
 
-    /* تخصيص أحجام الخط داخل جدول الشوايات */
-    #grillsTable td.td-name { font-size: 17.5px; font-weight: 900; }
-    #grillsTable td.td-address { font-size: 16px; font-weight: 800; }
+    #grillsTable td.td-name { font-size: 17px; font-weight: 900; }
+    #grillsTable td.td-address { font-size: 15.5px; font-weight: 800; }
     #grillsTable td.td-chef { font-size: 16.5px; font-weight: 800; }
-    #grillsTable td.td-qty { font-size: 13.5px; font-weight: 800; }
-    #grillsTable td.td-trays { font-size: 13px; font-weight: 800; }
+    #grillsTable td.td-qty { font-size: 13px; font-weight: 800; }
+    #grillsTable td.td-trays { font-size: 12.5px; font-weight: 800; }
     #grillsTable td.td-move,
-    #grillsTable td.td-eat { font-size: 12.5px; font-weight: 800; }
+    #grillsTable td.td-eat { font-size: 12px; font-weight: 800; }
 
     .order-box { display: inline-flex; flex-direction: column; gap: 3px; align-items: center; }
     .arrow-btn {
@@ -346,24 +361,85 @@
     }
     .toast.show { opacity: 1; }
 
-    @page { size: A4 landscape; margin: 7mm; }
+    /* طباعة ورقة A4 واحدة بدون تقسيم */
+    @page { size: A4 portrait; margin: 5mm; }
     @media print {
-      body { background: #fff; padding: 0; }
+      html, body {
+        background: #fff;
+        padding: 0;
+        margin: 0;
+        width: 100%;
+      }
       .top-tabs, .form-card, .toolbar, .col-order, .col-del, .toast { display: none !important; }
-      .date-banner { background: #fff !important; border: 1.5px solid #171717; box-shadow: none; }
-      .table-wrap { box-shadow: none; border-radius: 0; }
-      table { min-width: 100%; }
-      th { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 13px; padding: 7px 4px; }
-      td { font-size: 12.5px; padding: 6px 4px; }
-      #grillsTable td.td-name { font-size: 14.5px; }
-      #grillsTable td.td-address { font-size: 13.5px; }
-      #grillsTable td.td-chef { font-size: 14px; }
-      #grillsTable td.td-qty, #grillsTable td.td-trays { font-size: 11.5px; }
-      #grillsTable td.td-move, #grillsTable td.td-eat { font-size: 11px; }
+      .app-wrap { max-width: 100%; }
+      .sheet-header { margin-bottom: 6px; }
+      .sheet-logo { max-width: 135px; margin-bottom: 2px; }
+      .page-title { font-size: 24px; margin: 0 0 5px; }
+      .date-banner {
+        background: #fff !important;
+        border: 1.5px solid #171717;
+        box-shadow: none;
+        padding: 3px 14px;
+        font-size: 14px;
+      }
+      .date-banner input[type="date"] { font-size: 14px; }
+      .stats-bar { font-size: 13.5px; margin: 5px 0 6px; }
+      .table-wrap { box-shadow: none; border-radius: 0; overflow: visible; }
+      table {
+        min-width: 100%;
+        page-break-inside: auto;
+      }
+      thead { display: table-header-group; }
+      tr { break-inside: avoid; page-break-inside: avoid; }
+      th {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        font-size: 10.5px;
+        padding: 4px 2px;
+      }
+      .th-icon { width: 15px; height: 15px; }
+      td { font-size: 10.5px; padding: 4.5px 3px; line-height: 1.15; }
+      #grillsTable td.td-name { font-size: 12px; }
+      #grillsTable td.td-address { font-size: 11px; }
+      #grillsTable td.td-chef { font-size: 11.5px; }
+      #grillsTable td.td-qty, #grillsTable td.td-trays { font-size: 10px; }
+      #grillsTable td.td-move, #grillsTable td.td-eat { font-size: 9.5px; }
     }
   </style>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute;visibility:hidden" aria-hidden="true">
+    <defs>
+      <symbol id="ic-hash" viewBox="0 0 24 24">
+        <path d="M5 9h3l1-5h2l-1 5h5l1-5h2l-1 5h3v2h-3.4l-.8 4H20v2h-3.6l-1 5h-2l1-5h-5l-1 5H6.4l1-5H4v-2h3.8l.8-4H5V9zm4.6 6h5l.8-4h-5l-.8 4z"/>
+      </symbol>
+      <symbol id="ic-user" viewBox="0 0 24 24">
+        <path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12zm0 2.2c-4.3 0-7.8 2.2-7.8 4.8V21h15.6v-2c0-2.6-3.5-4.8-7.8-4.8z"/>
+      </symbol>
+      <symbol id="ic-pin" viewBox="0 0 24 24">
+        <path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5z"/>
+      </symbol>
+      <symbol id="ic-bag" viewBox="0 0 24 24">
+        <path d="M18 7h-2V6a4 4 0 0 0-8 0v1H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zm-8-1a2 2 0 0 1 4 0v1h-4V6zm2 12a3 3 0 0 1-3-3h2a1 1 0 0 0 2 0h2a3 3 0 0 1-3 3z"/>
+      </symbol>
+      <symbol id="ic-tray" viewBox="0 0 24 24">
+        <path d="M12 6a1.5 1.5 0 1 0-1.5-1.5A1.5 1.5 0 0 0 12 6zm-8 11h16v2H4v-2zm1-1a7 7 0 0 1 14 0H5z"/>
+      </symbol>
+      <symbol id="ic-chef" viewBox="0 0 24 24">
+        <path d="M17.5 7A4.5 4.5 0 0 0 12 4.3 4.5 4.5 0 0 0 6.5 7 3.5 3.5 0 0 0 7 14v4h10v-4a3.5 3.5 0 0 0 .5-7zM8 20h8v2H8v-2z"/>
+      </symbol>
+      <symbol id="ic-truck" viewBox="0 0 24 24">
+        <path d="M3 6h11v9H3V6zm12 3h3.5L21 12.5V15h-6V9zM6.5 16a2 2 0 1 0 2 2 2 2 0 0 0-2-2zm10 0a2 2 0 1 0 2 2 2 2 0 0 0-2-2z"/>
+      </symbol>
+      <symbol id="ic-clock" viewBox="0 0 24 24">
+        <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 11H7v-2h4V6h2v7z"/>
+      </symbol>
+      <symbol id="ic-moto" viewBox="0 0 24 24">
+        <path d="M17 6h2l1.5 3H22v2h-2.2l-1.8 3h-2.2l1.4-2.5L15 9H9l-1.6 3H5.2L7 9H5V7h3.5l1.5-1h7zm-10.5 9a2.5 2.5 0 1 0 2.5 2.5A2.5 2.5 0 0 0 6.5 15zm11 0a2.5 2.5 0 1 0 2.5 2.5 2.5 2.5 0 0 0-2.5-2.5z"/>
+      </symbol>
+    </defs>
+  </svg>
+
   <div class="app-wrap">
     <div class="top-tabs">
       <button class="top-tab" onclick="switchSection('home', this)">الرئيسية</button>
@@ -444,16 +520,16 @@
           </colgroup>
           <thead>
             <tr>
-              <th>م</th>
+              <th><div class="th-inner"><svg class="th-icon"><use href="#ic-hash"/></svg><span>م</span></div></th>
               <th class="col-order">ترتيب</th>
-              <th>اسم العميل</th>
-              <th>العنوان</th>
-              <th>كمية الأوردر</th>
-              <th>عدد السرافيس</th>
-              <th>الشيف</th>
-              <th>السيارة</th>
-              <th>موعد التحرك</th>
-              <th>موعد الأكل</th>
+              <th><div class="th-inner"><svg class="th-icon"><use href="#ic-user"/></svg><span>اسم العميل</span></div></th>
+              <th><div class="th-inner"><svg class="th-icon"><use href="#ic-pin"/></svg><span>العنوان</span></div></th>
+              <th><div class="th-inner"><svg class="th-icon"><use href="#ic-bag"/></svg><span>كمية الأوردر</span></div></th>
+              <th><div class="th-inner"><svg class="th-icon"><use href="#ic-tray"/></svg><span>عدد السرافيس</span></div></th>
+              <th><div class="th-inner"><svg class="th-icon"><use href="#ic-chef"/></svg><span>الشيف</span></div></th>
+              <th><div class="th-inner"><svg class="th-icon"><use href="#ic-truck"/></svg><span>السيارة</span></div></th>
+              <th><div class="th-inner"><svg class="th-icon"><use href="#ic-truck"/></svg><span>موعد التحرك</span></div></th>
+              <th><div class="th-inner"><svg class="th-icon"><use href="#ic-clock"/></svg><span>موعد الأكل</span></div></th>
               <th class="col-del">حذف</th>
             </tr>
           </thead>
@@ -515,13 +591,13 @@
           </colgroup>
           <thead>
             <tr>
-              <th>م</th>
+              <th><div class="th-inner"><svg class="th-icon"><use href="#ic-hash"/></svg><span>م</span></div></th>
               <th class="col-order">ترتيب</th>
-              <th>اسم العميل</th>
-              <th>العنوان</th>
-              <th>المندوب</th>
-              <th>موعد التحرك</th>
-              <th>موعد التسليم</th>
+              <th><div class="th-inner"><svg class="th-icon"><use href="#ic-user"/></svg><span>اسم العميل</span></div></th>
+              <th><div class="th-inner"><svg class="th-icon"><use href="#ic-pin"/></svg><span>العنوان</span></div></th>
+              <th><div class="th-inner"><svg class="th-icon"><use href="#ic-moto"/></svg><span>المندوب</span></div></th>
+              <th><div class="th-inner"><svg class="th-icon"><use href="#ic-truck"/></svg><span>موعد التحرك</span></div></th>
+              <th><div class="th-inner"><svg class="th-icon"><use href="#ic-clock"/></svg><span>موعد التسليم</span></div></th>
               <th class="col-del">حذف</th>
             </tr>
           </thead>
