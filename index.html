@@ -159,6 +159,29 @@
       background: #fffdfa;
     }
 
+    .quick-times {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .qt-btn {
+      background: #f7efe6;
+      color: #630a0c;
+      border: 1px solid #cbb4ae;
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .qt-btn:hover {
+      background: #8b1215;
+      color: #fff;
+    }
+
     .form-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -481,9 +504,9 @@
           <div class="field"><label>عدد السرافيس</label><input type="text" id="g_trays" inputmode="decimal" /></div>
           <div class="field"><label>الشيف</label><input type="text" id="g_chef" /></div>
           <div class="field"><label>السيارة</label><input type="text" id="g_car" /></div>
-          <div class="field"><label>موعد التحرك</label><input type="time" id="g_move" /></div>
-          <div class="field"><label>موعد الأكل</label><input type="time" id="g_eat" /></div>
-          <div class="field"><label>الأكل حتى (اختياري)</label><input type="time" id="g_until" /></div>
+          <div class="field"><label>موعد التحرك</label><input type="text" id="g_move" placeholder="مثال: 11:00 ص" /></div>
+          <div class="field"><label>موعد الأكل</label><input type="text" id="g_eat" placeholder="مثال: 3:00 م" /></div>
+          <div class="field"><label>الأكل حتى (اختياري)</label><input type="text" id="g_until" placeholder="مثال: 3:30 م" /></div>
           <div class="form-actions">
             <button class="btn-primary" onclick="addGrillOrder()">إضافة العميل</button>
             <button class="btn-secondary" onclick="clearGrillForm()">تفريغ الحقول</button>
@@ -559,8 +582,8 @@
           <div class="field"><label>اسم العميل</label><input type="text" id="d_name" /></div>
           <div class="field"><label>العنوان</label><input type="text" id="d_address" /></div>
           <div class="field"><label>المندوب</label><input type="text" id="d_driver" /></div>
-          <div class="field"><label>موعد التحرك</label><input type="time" id="d_move" /></div>
-          <div class="field"><label>موعد التسليم</label><input type="time" id="d_deliver" /></div>
+          <div class="field"><label>موعد التحرك</label><input type="text" id="d_move" placeholder="مثال: 2:00 م" /></div>
+          <div class="field"><label>موعد التسليم</label><input type="text" id="d_deliver" placeholder="مثال: 3:00 م" /></div>
           <div class="form-actions">
             <button class="btn-primary" onclick="addDeliveryOrder()">إضافة العميل</button>
             <button class="btn-secondary" onclick="clearDeliveryForm()">تفريغ الحقول</button>
@@ -614,7 +637,33 @@
     const KEY_DELIVERY = 'salah_v4_delivery';
     const KEY_DATE = 'salah_v4_date';
     const MIN_ROWS = 16;
+    const QUICK_TIMES = ['11:00 ص', '12:00 م', '1:30 م', '2:00 م', '3:00 م', '4:00 م', '6:00 م', '8:00 م'];
     let lastFocusedField = { grills: null, delivery: null };
+
+    function mountQuickTimes(inputId) {
+      const input = document.getElementById(inputId);
+      if (!input || input.dataset.qtMounted) return;
+      input.dataset.qtMounted = '1';
+      input.type = 'text';
+
+      const bar = document.createElement('div');
+      bar.className = 'quick-times';
+      QUICK_TIMES.forEach(label => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'qt-btn';
+        btn.textContent = label;
+        btn.onclick = () => {
+          input.value = label;
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          input.focus();
+        };
+        bar.appendChild(btn);
+      });
+      input.insertAdjacentElement('afterend', bar);
+    }
+
+    ['g_move', 'g_eat', 'g_until', 'd_move', 'd_deliver'].forEach(mountQuickTimes);
 
     function getGroupInputs(group) {
       return [...document.querySelectorAll(`[data-form-group="${group}"] .field input`)];
@@ -687,7 +736,7 @@
       const order = {
         name: g_name.value.trim(), address: g_address.value.trim(), qty: g_qty.value.trim(),
         trays: g_trays.value.trim(), chef: g_chef.value.trim(), car: g_car.value.trim(),
-        move: g_move.value, eat: g_eat.value, until: g_until.value
+        move: g_move.value.trim(), eat: g_eat.value.trim(), until: g_until.value.trim()
       };
       if (!order.name && !order.address) return showToast('اكتب اسم العميل أو العنوان');
       const list = loadList(KEY_GRILLS);
@@ -785,7 +834,7 @@
     function addDeliveryOrder() {
       const order = {
         name: d_name.value.trim(), address: d_address.value.trim(), driver: d_driver.value.trim(),
-        move: d_move.value, deliver: d_deliver.value
+        move: d_move.value.trim(), deliver: d_deliver.value.trim()
       };
       if (!order.name && !order.address) return showToast('اكتب اسم العميل أو العنوان');
       const list = loadList(KEY_DELIVERY);
