@@ -382,7 +382,6 @@
     }
     .toast.show { opacity: 1; }
 
-    /* طباعة 25 صف بطول ورقة A4 واحدة بوضوح عالي */
     @page { size: A4 portrait; margin: 3.5mm; }
     @media print {
       html, body {
@@ -802,6 +801,7 @@
         totalKg += parseNum(row.qty);
         totalTrays += parseNum(row.trays);
         const eatText = row.until ? `${row.eat || ''} - ${row.until}` : (row.eat || '');
+        const qtyDisplay = String(row.qty || '').replace(/\s*(كيلو|ك)\s*$/i, '').trim();
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td>${i + 1}</td>
@@ -813,7 +813,7 @@
           </td>
           <td class="td-name">${row.name || ''}</td>
           <td class="td-address">${row.address || ''}</td>
-          <td class="td-qty">${row.qty || ''}</td>
+          <td class="td-qty">${qtyDisplay}</td>
           <td class="td-trays">${row.trays || ''}</td>
           <td class="td-chef">${row.chef || ''}</td>
           <td>${row.car || ''}</td>
@@ -918,7 +918,7 @@
         const car = document.getElementById('carFilter').value;
         const list = loadList(KEY_GRILLS).filter(r => !car || r.car === car);
         text = `*مشويات صلاح أبو حسن - توزيع الشوايات (${dateStr})*\n\n` +
-          list.map((r, i) => `${i + 1}. ${r.name} | ${r.address} | ${r.qty || 0} ك | ${r.trays || 0} س | شيف: ${r.chef || '-'} | سيارة: ${r.car || '-'} | تحرك: ${r.move || '-'} | أكل: ${r.eat || '-'}${r.until ? ` - ${r.until}` : ''}`).join('\n');
+          list.map((r, i) => `${i + 1}. ${r.name} | ${r.address} | ${r.qty || 0} | ${r.trays || 0} س | شيف: ${r.chef || '-'} | سيارة: ${r.car || '-'} | تحرك: ${r.move || '-'} | أكل: ${r.eat || '-'}${r.until ? ` - ${r.until}` : ''}`).join('\n');
       } else {
         const list = loadList(KEY_DELIVERY);
         text = `*مشويات صلاح أبو حسن - توزيع الدليفري (${dateStr})*\n\n` +
